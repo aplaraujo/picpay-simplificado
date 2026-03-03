@@ -1,0 +1,42 @@
+services:
+  # =================================================================
+  # POSTGRES
+  # =================================================================
+  postgres:
+    image: postgres:18-alpine
+    container_name: dev-postgres-picpay
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234567
+      POSTGRES_DB: mydatabase
+    ports:
+      - "5433:5432" # host:container
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    networks:
+      - dev-network-picpay
+
+  # =================================================================
+  # PGADMIN
+  # =================================================================
+  pgadmin:
+    image: dpage/pgadmin4:9.9
+    container_name: dev-pgadmin-picpay
+    environment:
+      PGADMIN_DEFAULT_EMAIL: me@example.com
+      PGADMIN_DEFAULT_PASSWORD: 1234567
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - dev-network-picpay
+    volumes:
+      - ./data/pgadmin:/var/lib/pgadmin
+
+# =================================================================
+# REDE
+# =================================================================
+networks:
+  dev-network-picpay:
+    driver: bridge

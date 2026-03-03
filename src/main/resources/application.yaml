@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: picpay-simplificado
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/transacoes
+    username: postgres
+    password: 1234567
+
+  jpa:
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        format-sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
